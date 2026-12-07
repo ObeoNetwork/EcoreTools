@@ -21,7 +21,6 @@ import org.eclipse.sirius.components.collaborative.forms.api.FormCreationParamet
 import org.eclipse.sirius.components.collaborative.forms.configuration.FormEventProcessorConfiguration;
 import org.eclipse.sirius.components.collaborative.forms.configuration.FormEventProcessorFactoryConfiguration;
 import org.eclipse.sirius.components.core.api.IEditingContext;
-import org.eclipse.sirius.components.core.api.IRepresentationDescriptionSearchService;
 import org.eclipse.sirius.components.core.api.IURLParser;
 import org.eclipse.sirius.components.diagrams.Diagram;
 import org.eclipse.sirius.components.forms.renderer.IWidgetDescriptor;
@@ -30,7 +29,6 @@ import org.eclipse.sirius.web.domain.boundedcontexts.representationdata.Represen
 /** Creates an ephemeral form for the selected object's documentation. */
 public class EcoreDocumentationEventProcessorFactory implements IRepresentationEventProcessorFactory {
     public static final String PREFIX = "documentation://";
-    private final IRepresentationDescriptionSearchService representationDescriptionSearchService;
     private final IRepresentationSearchService representationSearchService;
     private final IRepresentationRefreshPolicyRegistry representationRefreshPolicyRegistry;
     private final ISubscriptionManagerFactory subscriptionManagerFactory;
@@ -39,12 +37,10 @@ public class EcoreDocumentationEventProcessorFactory implements IRepresentationE
     private final IURLParser urlParser;
     private final EcoreDocumentationPropertiesConfigurer description;
 
-    public EcoreDocumentationEventProcessorFactory(IRepresentationDescriptionSearchService representationDescriptionSearchService,
-            IRepresentationSearchService representationSearchService, IRepresentationRefreshPolicyRegistry representationRefreshPolicyRegistry,
+    public EcoreDocumentationEventProcessorFactory(IRepresentationSearchService representationSearchService, IRepresentationRefreshPolicyRegistry representationRefreshPolicyRegistry,
             ISubscriptionManagerFactory subscriptionManagerFactory,
             FormEventProcessorFactoryConfiguration formConfiguration, List<IWidgetDescriptor> widgetDescriptors,
             IURLParser urlParser, EcoreDocumentationPropertiesConfigurer description) {
-        this.representationDescriptionSearchService = Objects.requireNonNull(representationDescriptionSearchService);
         this.representationSearchService = Objects.requireNonNull(representationSearchService);
         this.representationRefreshPolicyRegistry = Objects.requireNonNull(representationRefreshPolicyRegistry);
         this.subscriptionManagerFactory = Objects.requireNonNull(subscriptionManagerFactory);
@@ -75,7 +71,7 @@ public class EcoreDocumentationEventProcessorFactory implements IRepresentationE
                 new FormEventProcessorConfiguration(editingContext, this.formConfiguration.getObjectSearchService(), creation,
                         this.widgetDescriptors, this.formConfiguration.getFormEventHandlers(), this.formConfiguration.getTableEventHandlers()),
                 this.subscriptionManagerFactory.create(), this.representationSearchService,
-                this.representationDescriptionSearchService, this.representationRefreshPolicyRegistry,
+                this.representationRefreshPolicyRegistry,
                 this.formConfiguration.getFormPostProcessor(), this.formConfiguration.getFormCapabilitiesService()));
     }
 

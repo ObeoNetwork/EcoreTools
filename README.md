@@ -13,14 +13,15 @@ Creating and editing Ecore models in the browser (2× speed).
 ## Compatibility
 
 **The current Ecore Editor code is built and tested against Sirius Web
-2026.11.0. Use exactly Sirius Web 2026.11.0 in the application embedding it.**
+2026.11.3, the third milestone of Sirius Web 2026.12.0. Use exactly Sirius Web
+2026.11.3 in the application embedding it.**
 
 | Ecore Editor version | Sirius Web version | Spring Boot version | Java |
 | --- | --- | --- | --- |
-| `0.1.0-SNAPSHOT` | **`2026.11.0`** | `4.1.1` | `21` or newer |
+| `0.1.0-SNAPSHOT` | **`2026.11.3`** | `4.1.3` | `21` or newer |
 
 This applies to both the reusable component and the standalone application.
-Keep all Sirius Web backend artifacts and the Sirius Web frontend on `2026.11.0`;
+Keep all Sirius Web backend artifacts and the Sirius Web frontend on `2026.11.3`;
 mixing Sirius Web versions is unsupported. Compatibility with other `2026.x`
 versions has not been established. The source of truth for these versions is
 [the reactor POM](ecore-editor-releng/pom.xml).
@@ -194,9 +195,9 @@ repository from source. This follows the
 
 Use the following Maven configuration in your Sirius Web host application.
 If you already have a POM, merge these repositories and dependencies into it,
-keeping its Sirius Web version at **`2026.11.0`** and Spring Boot at **`4.1.1`**.
+keeping its Sirius Web version at **`2026.11.3`** and Spring Boot at **`4.1.3`**.
 Keep the **Liquibase `4.33.0`** pin as well: it matches this application's
-configuration and overrides Spring Boot 4.1.1's default Liquibase 5 version.
+configuration and overrides Spring Boot 4.1.3's default Liquibase 5 version.
 The example assumes that `0.1.0-SNAPSHOT` has been published successfully.
 
 ```xml
@@ -205,7 +206,7 @@ The example assumes that `0.1.0-SNAPSHOT` has been published successfully.
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.1.1</version>
+    <version>4.1.3</version>
     <relativePath/>
   </parent>
   <groupId>com.example</groupId>
@@ -213,7 +214,7 @@ The example assumes that `0.1.0-SNAPSHOT` has been published successfully.
   <version>1.0.0-SNAPSHOT</version>
   <properties>
     <java.version>21</java.version>
-    <sirius.web.version>2026.11.0</sirius.web.version>
+    <sirius.web.version>2026.11.3</sirius.web.version>
     <liquibase.version>4.33.0</liquibase.version>
   </properties>
   <repositories>
@@ -349,8 +350,9 @@ on `main`. Consumers can then select either the stable release or the snapshot.
 ## Tests
 
 `mvn -f ecore-editor-releng/pom.xml verify` runs the Java tests across the whole
-reactor. With the application running, exercise the public GraphQL API and Example
-template from the releng project:
+reactor. The API checks below exercise the public GraphQL API and Example
+template against a running application; GitHub Actions runs them after every build.
+To run them locally, start the application, then from the releng project:
 
 ```sh
 cd ecore-editor-releng
