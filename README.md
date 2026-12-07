@@ -349,8 +349,9 @@ on `main`. Consumers can then select either the stable release or the snapshot.
 ## Tests
 
 `mvn -f ecore-editor-releng/pom.xml verify` runs the Java tests across the whole
-reactor. With the application running, exercise the public GraphQL API and Example
-template from the releng project:
+reactor. The API checks below exercise the public GraphQL API and Example
+template against a running application; GitHub Actions runs them after every build.
+To run them locally, start the application, then from the releng project:
 
 ```sh
 cd ecore-editor-releng

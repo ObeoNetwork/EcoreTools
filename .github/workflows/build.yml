@@ -56,6 +56,27 @@ jobs:
           fi
       - name: Build and test the complete reactor
         run: mvn --batch-mode --no-transfer-progress -f ecore-editor-releng/pom.xml clean verify
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Start the database and the application
+        run: |
+          docker compose -f ecore-editor-releng/compose.yaml up -d --wait
+          java -jar sirius-components-ecore-editor-application/target/ecore-editor.jar \
+            --spring.profiles.active=dev --server.port=8083 > "$RUNNER_TEMP/app.log" 2>&1 &
+          curl --silent --fail --retry 60 --retry-delay 2 --retry-all-errors -o /dev/null http://localhost:8083/
+      - name: Run the API tests against the application
+        working-directory: ecore-editor-releng
+        run: |
+          pip install -r tests/requirements.txt
+          for test in smoke example instances documentation; do
+            echo "::group::$test"
+            python tests/$test.py http://localhost:8083
+            echo "::endgroup::"
+          done
+      - name: Show the application log
+        if: failure()
+        run: cat "$RUNNER_TEMP/app.log"
 
   publish:
     needs: build
